@@ -1,16 +1,55 @@
-## Hi there 👋
+# Hi, I'm Haitham!
 
-<!--
-**sardihaitham/sardihaitham** is a ✨ _special_ ✨ repository because its `README.md` (this file) appears on your GitHub profile.
+## About Me
 
-Here are some ideas to get you started:
+Computer Science Student | Aspiring Data Engineer
 
-- 🔭 I’m currently working on ...
-- 🌱 I’m currently learning ...
-- 👯 I’m looking to collaborate on ...
-- 🤔 I’m looking for help with ...
-- 💬 Ask me about ...
-- 📫 How to reach me: ...
-- 😄 Pronouns: ...
-- ⚡ Fun fact: ...
--->
+## Currently learning:
+
+- Python
+- SQL
+- Power BI
+- Git & GitHub
+- Data Engineering
+- Machine Learning
+
+## Current Goals
+
+- Build real-world data engineering projects
+- Earn industry certifications
+- Contribute to open-source projects
+- Prepare for a Master's degree abroad (2027)
+
+## Technologies
+
+**Languages**
+- Python
+- SQL
+- Java
+- C
+
+**Tools**
+- Git
+- GitHub
+- Power BI
+- MySQL
+- Linux
+
+## Projects
+
+My portfolio is currently under development.
+
+Upcoming projects include:
+
+- SQL Data Analysis
+- Power BI Dashboards
+- Python Data Analysis
+- ETL Pipelines
+- Data Warehousing
+- Apache Spark
+
+## Contact
+
+https://www.linkedin.com/in/haithamsardi/)
+
+Thanks for visiting my profile! 
