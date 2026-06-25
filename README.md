@@ -50,6 +50,6 @@ Upcoming projects include:
 
 ## Contact
 
-https://www.linkedin.com/in/haithamsardi/)
+https://www.linkedin.com/in/haithamsardi/
 
 Thanks for visiting my profile! 
