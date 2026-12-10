@@ -30,11 +30,6 @@
 <p align="center">
   <img src="https://skillicons.dev/icons?i=python,mysql,postgres,mongodb,linux,docker,git,github,vscode&theme=dark" />
 </p>
-<p align="center">
-  <img src="https://img.icons8.com/color/96/adobe-photoshop.png" height="48" alt="Photoshop" title="Photoshop" />&nbsp;
-  <img src="https://img.icons8.com/color/96/adobe-illustrator.png" height="48" alt="Illustrator" title="Illustrator" />&nbsp;
-  <img src="https://img.icons8.com/color/96/adobe-indesign.png" height="48" alt="InDesign" title="InDesign" />
-</p>
 
 ---
 
