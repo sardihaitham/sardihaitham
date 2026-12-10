@@ -31,9 +31,9 @@
   <img src="https://skillicons.dev/icons?i=python,mysql,postgres,mongodb,linux,docker,git,github,vscode&theme=dark" />
 </p>
 <p align="center">
-  <img src="https://img.shields.io/badge/Photoshop-31A8FF?style=for-the-badge&logo=adobephotoshop&logoColor=white" />
-  <img src="https://img.shields.io/badge/Illustrator-FF9A00?style=for-the-badge&logo=adobeillustrator&logoColor=white" />
-  <img src="https://img.shields.io/badge/InDesign-FF3366?style=for-the-badge&logo=adobeindesign&logoColor=white" />
+  <img src="https://img.icons8.com/color/96/adobe-photoshop.png" height="48" alt="Photoshop" title="Photoshop" />&nbsp;
+  <img src="https://img.icons8.com/color/96/adobe-illustrator.png" height="48" alt="Illustrator" title="Illustrator" />&nbsp;
+  <img src="https://img.icons8.com/color/96/adobe-indesign.png" height="48" alt="InDesign" title="InDesign" />
 </p>
 
 ---
@@ -42,18 +42,13 @@
 
 | Project | Description | Stack |
 |---|---|---|
-| [**Bank ETL Pipeline**](https://github.com/sardihaitham/Bank-ETL-Pipeline) | Extracts bank data, transforms it, and loads it into a database | Python · SQL |
+| **Bank ETL Pipeline** · 🔒 *private for now* | Extracts bank data, transforms it, and loads it into a database | Python · SQL |
 | **EU Procurement Intelligence Warehouse** · 🚧 *rebuilding* | ELT warehouse on EU public procurement data (TED award notices, 2025 — Germany, France, Austria), with a dimensional model, automated tests and CI | Python · PostgreSQL · dbt · Docker · GitHub Actions |
 | **SMARD Energy Lakehouse** · 🚧 *in progress* | Lakehouse pipeline for German electricity market data from SMARD — generation, consumption and prices | Python |
 
 ---
 
 ### 📈 GitHub stats
-
-<p align="center">
-  <img height="165" src="https://github-readme-stats.vercel.app/api?username=sardihaitham&show_icons=true&theme=tokyonight&hide_border=true&count_private=true" />
-  <img height="165" src="https://github-readme-stats.vercel.app/api/top-langs/?username=sardihaitham&layout=compact&theme=tokyonight&hide_border=true" />
-</p>
 
 <p align="center">
   <img src="https://streak-stats.demolab.com?user=sardihaitham&theme=tokyonight&hide_border=true" />
@@ -76,10 +71,10 @@
 ### 🌐 Find me
 
 <p align="center">
-  <a href="#"><img src="https://img.shields.io/badge/Pexels-05A081?style=for-the-badge&logo=pexels&logoColor=white" /></a>
-  <a href="#"><img src="https://img.shields.io/badge/Behance-1769FF?style=for-the-badge&logo=behance&logoColor=white" /></a>
-  <a href="#"><img src="https://img.shields.io/badge/LinkedIn-0A66C2?style=for-the-badge&logo=linkedin&logoColor=white" /></a>
-  <a href="#"><img src="https://img.shields.io/badge/Unsplash-000000?style=for-the-badge&logo=unsplash&logoColor=white" /></a>
+  <a href="#" title="Pexels"><img src="https://cdn.simpleicons.org/pexels/05A081" height="40" alt="Pexels" /></a>&nbsp;&nbsp;&nbsp;
+  <a href="#" title="Behance"><img src="https://cdn.simpleicons.org/behance/1769FF" height="40" alt="Behance" /></a>&nbsp;&nbsp;&nbsp;
+  <a href="#" title="LinkedIn"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/linkedin/linkedin-original.svg" height="40" alt="LinkedIn" /></a>&nbsp;&nbsp;&nbsp;
+  <a href="#" title="Unsplash"><img src="https://cdn.simpleicons.org/unsplash/white" height="40" alt="Unsplash" /></a>
 </p>
 
 <p align="center">
