@@ -42,9 +42,9 @@
 
 | Project | Description | Stack |
 |---|---|---|
-| **Bank ETL Pipeline** · 🔒 *private for now* | Extracts bank data, transforms it, and loads it into a database | Python · SQL |
-| **EU Procurement Intelligence Warehouse** · 🚧 *rebuilding* | ELT warehouse on EU public procurement data (TED award notices, 2025 — Germany, France, Austria), with a dimensional model, automated tests and CI | Python · PostgreSQL · dbt · Docker · GitHub Actions |
-| **SMARD Energy Lakehouse** · 🚧 *in progress* | Lakehouse pipeline for German electricity market data from SMARD — generation, consumption and prices | Python |
+| **Bank ETL Pipeline** | End-to-end ETL pipeline for banking data | Python · SQL |
+| **EU Procurement Intelligence Warehouse** | Analytics warehouse on EU public procurement data | PostgreSQL · dbt · Docker |
+| **SMARD Energy Lakehouse** | Lakehouse for German electricity market data | Python |
 
 ---
 
