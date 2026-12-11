@@ -20,14 +20,13 @@
 <p align="center">
 ✦ About Me
 </p>
-<p align="center">
 
 I'm **Haitham Sardi**, a **Computer Science graduate** from **Morocco**, building my path as a **junior data engineer**.
 
 I enjoy taking messy, raw data and turning it into something clean and useful: designing pipelines, modeling warehouses, and testing every step so the numbers can be trusted. I hold the **IBM Data Engineering** and **Google Data Analytics** professional certificates, and I'm preparing for a **master's degree in Data Engineering / Data Science**.
 
 Outside of data, I'm a **photographer** (12M+ views on Pexels) and a **graphic designer**. That eye for detail follows me into my work: clear structure, clean output, and results that are easy to read.
-</p>
+
 ---
 
 ## 🛠️ Tech Stack
