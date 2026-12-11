@@ -17,7 +17,9 @@
 
 ---
 
+<p align="center">
 ## ✦ About Me
+</p>
 
 I'm **Haitham Sardi**, a **Computer Science graduate** from **Morocco**, building my path as a **junior data engineer**.
 
