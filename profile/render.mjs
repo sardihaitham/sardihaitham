@@ -90,14 +90,16 @@ class Card {
 // ---------- pixel font (5x7) ----------
 const FONT = { A: '01110 10001 10001 11111 10001 10001 10001', B: '11110 10001 10001 11110 10001 10001 11110', C: '01110 10001 10000 10000 10000 10001 01110', D: '11110 10001 10001 10001 10001 10001 11110', E: '11111 10000 10000 11110 10000 10000 11111', F: '11111 10000 10000 11110 10000 10000 10000', G: '01110 10001 10000 10111 10001 10001 01110', H: '10001 10001 10001 11111 10001 10001 10001', I: '11111 00100 00100 00100 00100 00100 11111', J: '00111 00010 00010 00010 00010 10010 01100', K: '10001 10010 10100 11000 10100 10010 10001', L: '10000 10000 10000 10000 10000 10000 11111', M: '10001 11011 10101 10101 10001 10001 10001', N: '10001 11001 10101 10011 10001 10001 10001', O: '01110 10001 10001 10001 10001 10001 01110', P: '11110 10001 10001 11110 10000 10000 10000', Q: '01110 10001 10001 10001 10101 10010 01101', R: '11110 10001 10001 11110 10100 10010 10001', S: '01111 10000 10000 01110 00001 00001 11110', T: '11111 00100 00100 00100 00100 00100 00100', U: '10001 10001 10001 10001 10001 10001 01110', V: '10001 10001 10001 10001 10001 01010 00100', W: '10001 10001 10001 10101 10101 11011 10001', X: '10001 10001 01010 00100 01010 10001 10001', Y: '10001 10001 01010 00100 00100 00100 00100', Z: '11111 00001 00010 00100 01000 10000 11111', ' ': '00000 00000 00000 00000 00000 00000 00000' };
 
-// ---------- portrait: photo to a 40x40 grid ----------
+// ---------- portrait: photo to a grid of squares ----------
+// config.portrait: "color" keeps the photo's own colours (64x64), "shades" uses 7 theme shades (40x40)
+const COLOR = config.portrait === 'color', N = COLOR ? 64 : 40;
 async function portrait() {
   const img = sharp(await readFile(new URL('avatar.jpg', here))).rotate();
   const { width, height } = await img.metadata();
   const side = Math.min(width, height), { left, top, size } = config.photoCrop;
-  const s = Math.round(side * size), N = 40;
+  const s = Math.round(side * size);
   const { data: px } = await img.extract({ left: Math.round(width * left), top: Math.round(height * top), width: Math.min(s, width - Math.round(width * left)), height: Math.min(s, height - Math.round(height * top)) })
-    .resize(N, N, { fit: 'fill', kernel: 'cubic' }).removeAlpha().toColourspace('srgb').raw().toBuffer({ resolveWithObject: true });
+    .flop(config.photoFlip === true).resize(N, N, { fit: 'fill', kernel: 'cubic' }).removeAlpha().toColourspace('srgb').raw().toBuffer({ resolveWithObject: true });
   const at = (i) => [px[i * 3], px[i * 3 + 1], px[i * 3 + 2]];
   // flood fill the plain background from the top and upper side edges
   const bg = at(0), bgSet = new Set(), queue = [];
@@ -109,10 +111,30 @@ async function portrait() {
     const x = i % N, y = (i / N) | 0;
     if (x) queue.push(i - 1); if (x < N - 1) queue.push(i + 1); if (y) queue.push(i - N); if (y < N - 1) queue.push(i + N);
   }
+  if (COLOR) {
+    // drop background-tinted pixels left around the head outline
+    for (let pass = 0; pass < 2; pass++) {
+      const edge = [];
+      for (let i = N; i < N * N * 0.78; i++) { const [R, , B] = at(i); if (!bgSet.has(i) && B > R + 10 && [i - 1, i + 1, i - N, i + N].some((q) => bgSet.has(q))) edge.push(i); }
+      edge.forEach((i) => bgSet.add(i));
+    }
+    // reduce to 20 colours (k-means, fixed start) so squares can be grouped
+    const cells = [...Array(N * N).keys()].filter((i) => !bgSet.has(i));
+    const sorted = [...cells].sort((a, b) => at(a)[0] + at(a)[1] + at(a)[2] - at(b)[0] - at(b)[1] - at(b)[2]);
+    let pal = Array.from({ length: 20 }, (_, k) => at(sorted[Math.floor(((k + 0.5) / 20) * sorted.length)]));
+    const near = (c) => pal.reduce((b, q, k) => { const d = (q[0] - c[0]) ** 2 + (q[1] - c[1]) ** 2 + (q[2] - c[2]) ** 2; return d < b[0] ? [d, k] : b; }, [Infinity, 0])[1];
+    for (let t = 0; t < 12; t++) {
+      const sum = pal.map(() => [0, 0, 0, 0]);
+      for (const i of cells) { const q = sum[near(at(i))]; at(i).forEach((v, j) => (q[j] += v)); q[3]++; }
+      pal = pal.map((q, k) => (sum[k][3] ? [0, 1, 2].map((j) => sum[k][j] / sum[k][3]) : q));
+    }
+    const ramp = pal.map((q) => '#' + q.map((v) => Math.round(v).toString(16).padStart(2, '0')).join(''));
+    return { cells: Array.from({ length: N * N }, (_, i) => (bgSet.has(i) ? -1 : near(at(i)))), ramp };
+  }
   const lum = Array.from({ length: N * N }, (_, i) => { const [r, g, b] = at(i); return 0.299 * r + 0.587 * g + 0.114 * b; });
   const fg = lum.filter((_, i) => !bgSet.has(i)).sort((a, b) => a - b);
   const lo = fg[Math.floor(fg.length * 0.04)], hi = fg[Math.floor(fg.length * 0.97)];
-  return lum.map((l, i) => (bgSet.has(i) ? -1 : Math.max(0, Math.min(6, Math.floor(((l - lo) / (hi - lo)) * 7)))));
+  return { cells: lum.map((l, i) => (bgSet.has(i) ? -1 : Math.max(0, Math.min(6, Math.floor(((l - lo) / (hi - lo)) * 7))))) };
 }
 const face = await portrait();
 
@@ -143,17 +165,17 @@ function header(c, dark) {
   const k = new Card(1280, 420, c, `${config.fullName}. ${config.role}. ${config.location}.`);
   const r = rng(11);
   // portrait
-  const P = 8.5, px = 40, py = 40, S = 7.1;
+  const P = 340 / N, px = 40, py = 40, S = P * (COLOR ? 0.92 : 0.835);
   const stops = dark ? [c.sq[1], c.sq[2], c.sq[3], c.sq[4], mix(c.sq[4], '#ffffff', 0.55)] : [c.sq[4], mix(c.sq[3], c.sq[4], 0.4), c.sq[3], c.sq[2], c.sq[1]];
-  const ramp = Array.from({ length: 7 }, (_, i) => { const t = (i / 6) * 4, a = Math.min(3, Math.floor(t)); return mix(stops[a], stops[a + 1], t - a); });
+  const ramp = face.ramp ?? Array.from({ length: 7 }, (_, i) => { const t = (i / 6) * 4, a = Math.min(3, Math.floor(t)); return mix(stops[a], stops[a + 1], t - a); });
   let empty = ''; const groups = {};
-  face.forEach((v, i) => {
-    const x = i % 40, y = (i / 40) | 0, d = sq(px + x * P, py + y * P, S, 1.6);
+  face.cells.forEach((v, i) => {
+    const x = i % N, y = (i / N) | 0, d = COLOR ? `M${n2(px + x * P)} ${n2(py + y * P)}h${n2(S)}v${n2(S)}h${n2(-S)}z` : sq(px + x * P, py + y * P, S, S * 0.22);
     if (v < 0) { empty += d; return; }
-    const g = Math.floor((x * 0.35 + (39 - y)) * 0.55 + r() * 5);
+    const g = Math.floor(((x * 0.35 + (N - 1 - y)) * 40 * 0.55) / N + r() * 5);
     ((groups[g] ??= {})[v] ??= []).push(d);
   });
-  k.add(`<path d="${empty}" fill="${c.sq[0]}"/>`);
+  k.add(`<path d="${empty}" fill="${COLOR ? c.sq[1] : c.sq[0]}"/>`);
   for (const [g, shades] of Object.entries(groups)) k.add(`<g class="f" ${dl(g * 0.075)}>${Object.entries(shades).map(([v, d]) => `<path d="${d.join('')}" fill="${ramp[v]}"/>`).join('')}</g>`);
   // name grid
   const name = config.name.toUpperCase().slice(0, 8), cols = Math.max(45, name.length * 6 + 3), rows = 11;

@@ -6,6 +6,8 @@
   "location": "Morocco",
   "education": "B.Sc. Computer Science",
   "theme": "red",
+  "portrait": "shades",
+  "photoFlip": true,
   "photoCrop": { "left": 0.125, "top": 0.07, "size": 0.75 },
   "about": [
     { "message": "feat: build a procurement warehouse on EU open data", "date": "today" },
