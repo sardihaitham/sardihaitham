@@ -13,12 +13,12 @@
 </p>
 
 <p align="center">
-  <picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/stats-dark.svg"><img src="profile/cards/stats-light.svg" width="49%" alt="GitHub stats: 26 commits, 29 contribs, 5 active days, 15 best day, 2 repos"></picture>
+  <picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/stats-dark.svg"><img src="profile/cards/stats-light.svg" width="49%" alt="GitHub stats: 27 commits, 30 contribs, 6 active days, 15 best day, 2 repos"></picture>
   <picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/languages-dark.svg"><img src="profile/cards/languages-light.svg" width="49%" alt="Focus: Extract, public and raw data; Transform, SQL and dbt models; Load, PostgreSQL warehouse"></picture>
 </p>
 
 <p align="center">
-  <picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/streak-dark.svg"><img src="profile/cards/streak-light.svg" width="100%" alt="Contributions: contributions 29 (last 12 months), current streak 0 (commit to start one), longest streak 3 (Dec 10 to Dec 12)"></picture>
+  <picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/streak-dark.svg"><img src="profile/cards/streak-light.svg" width="100%" alt="Contributions: contributions 30 (last 12 months), current streak 1 (Dec 17), longest streak 3 (Dec 10 to Dec 12)"></picture>
 </p>
 
 <p align="center">
