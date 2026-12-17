@@ -5,7 +5,7 @@
   "role": "Junior data engineer, photographer, designer",
   "location": "Morocco",
   "education": "B.Sc. Computer Science",
-  "theme": "red",
+  "theme": "green",
   "portrait": "shades",
   "photoFlip": true,
   "photoCrop": { "left": 0.125, "top": 0.07, "size": 0.75 },

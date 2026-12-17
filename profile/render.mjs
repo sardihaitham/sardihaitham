@@ -17,6 +17,10 @@ const THEMES = {
     light: { card: '#FBF3EC', border: '#EAD3CC', text: '#1E0B0C', sub: '#7A5E5A', sq: ['#F1E2DD', '#F7C6BF', '#F08A80', '#E1141A', '#9A0B10'] },
     dark: { card: '#140A0B', border: '#2E1A1C', text: '#FBF3EC', sub: '#A98F8B', sq: ['#24100F', '#5A0D12', '#9A1218', '#E1141A', '#FF5A5E'] },
   },
+  green: {
+    light: { card: '#F2F6F1', border: '#CFDFCB', text: '#0C1A0F', sub: '#566A5A', sq: ['#E2ECDF', '#B3D3AB', '#6BA864', '#2E7D32', '#1A4D1F'] },
+    dark: { card: '#0A120C', border: '#1C2E20', text: '#EEF6EE', sub: '#8BA38F', sq: ['#11201A', '#17432A', '#1F6638', '#2E8B47', '#5CC27A'] },
+  },
   blue: {
     light: { card: '#F2F7FB', border: '#CFDFEB', text: '#0A1822', sub: '#536B7B', sq: ['#DFEAF2', '#B5D8EE', '#70B7E3', '#1580C4', '#0B4A78'] },
     dark: { card: '#0A1218', border: '#1B2C38', text: '#F0F7FC', sub: '#8AA3B3', sq: ['#12212C', '#0F3C5A', '#14658F', '#2A9ADB', '#6CCBFF'] },

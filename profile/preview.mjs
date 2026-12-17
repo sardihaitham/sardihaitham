@@ -7,7 +7,7 @@ const here = new URL('./', import.meta.url);
 const readme = await readFile(new URL('../README.md', here), 'utf8');
 const { theme } = JSON.parse(await readFile(new URL('config.json', here), 'utf8'));
 const cards = {};
-for (const t of ['red', 'blue']) {
+for (const t of ['green', 'red', 'blue']) {
   execFileSync(process.execPath, [fileURLToPath(new URL('render.mjs', here))], { env: { ...process.env, THEME: t, OUT: `data/${t}/` } });
   for (const [, name] of readme.matchAll(/src="profile\/cards\/(.+?)-light\.svg"/g)) for (const m of ['light', 'dark'])
     cards[`${t}/${name}/${m}`] = (await readFile(new URL(`data/${t}/${name}-${m}.svg`, here))).toString('base64');
@@ -22,6 +22,6 @@ main{max-width:846px;margin:auto;padding:24px}main p{margin:0 0 16px}img{max-wid
 <nav><button id="m"></button><button id="t"></button></nav><main>${body}</main>
 <script>const C=${JSON.stringify(cards)};let t=${JSON.stringify(theme)},m='dark';
 function draw(){document.body.className=m;document.querySelectorAll('[data-card]').forEach(i=>i.src='data:image/svg+xml;base64,'+C[t+'/'+i.dataset.card+'/'+m]);
-document.getElementById('m').textContent='Switch to '+(m=='dark'?'light':'dark')+' mode';document.getElementById('t').textContent='Switch to '+(t=='red'?'blue':'red')}
-document.getElementById('m').onclick=()=>{m=m=='dark'?'light':'dark';draw()};document.getElementById('t').onclick=()=>{t=t=='red'?'blue':'red';draw()};draw()</script></body></html>`);
+document.getElementById('m').textContent='Switch to '+(m=='dark'?'light':'dark')+' mode';document.getElementById('t').textContent='Switch to '+{green:'red',red:'blue',blue:'green'}[t]}
+document.getElementById('m').onclick=()=>{m=m=='dark'?'light':'dark';draw()};document.getElementById('t').onclick=()=>{t={green:'red',red:'blue',blue:'green'}[t];draw()};draw()</script></body></html>`);
 console.log('Open preview.html in your browser.');
