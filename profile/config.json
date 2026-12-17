@@ -1,0 +1,37 @@
+{
+  "username": "sardihaitham",
+  "name": "HAITHAM",
+  "fullName": "Haitham Sardi",
+  "role": "Junior data engineer, photographer, designer",
+  "location": "Morocco",
+  "education": "B.Sc. Computer Science",
+  "theme": "red",
+  "photoCrop": { "left": 0.125, "top": 0.07, "size": 0.75 },
+  "about": [
+    { "message": "feat: build a procurement warehouse on EU open data", "date": "today" },
+    { "message": "learn: dbt models, dimensional modeling, data tests", "date": "this week" },
+    { "message": "cert: IBM Data Engineering", "date": "Nov 2026" },
+    { "message": "cert: Google Data Analytics", "date": "Sep 2026" },
+    { "message": "feat: graphic design, portfolio on Behance", "date": "2024" },
+    { "message": "init: first photos, now 12M+ views on Pexels", "date": "2022" }
+  ],
+  "stack": ["Python", "SQL", "PostgreSQL", "MySQL", "MongoDB", "dbt", "Airflow", "Docker", "Linux", "GitHub Actions", "Git", "VS Code", "GitHub", "Photoshop", "Illustrator", "InDesign"],
+  "focus": [
+    { "label": "Extract", "text": "public and raw data" },
+    { "label": "Transform", "text": "SQL and dbt models" },
+    { "label": "Load", "text": "PostgreSQL warehouse" }
+  ],
+  "excludeLanguageRepos": ["sardihaitham"],
+  "projects": [
+    { "name": "europe-procurement-warehouse", "url": "https://github.com/sardihaitham/europe-procurement-warehouse", "description": "Analytics warehouse built on public EU procurement data, modeled for reporting.", "language": "SQL", "tags": ["PostgreSQL", "dbt", "Docker"] },
+    { "name": "bank-etl-pipeline", "url": "", "description": "Extracts bank data, cleans and transforms it, then loads it into a database for analysis.", "language": "Python", "tags": ["SQL", "ETL"] },
+    { "name": "smard-energy-lakehouse", "url": "", "description": "Lakehouse for German electricity market data, from raw files to analysis-ready tables.", "language": "Python", "tags": ["Lakehouse"] },
+    { "name": "photography", "url": "https://www.pexels.com/@haithamsardi/", "description": "Photos and videos shared free to use, with more than 12 million views on Pexels.", "language": "Pexels", "tags": ["Photo", "Video"] }
+  ],
+  "links": [
+    { "label": "LinkedIn", "url": "https://www.linkedin.com/in/haithamsardi/" },
+    { "label": "Behance", "url": "https://www.behance.net/haithamsardi0" },
+    { "label": "Unsplash", "url": "https://unsplash.com/@haithamsardi" },
+    { "label": "Pexels", "url": "https://www.pexels.com/@haithamsardi/" }
+  ]
+}
