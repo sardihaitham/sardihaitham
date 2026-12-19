@@ -18,7 +18,7 @@
 </p>
 
 <p align="center">
-  <picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/streak-dark.svg"><img src="profile/cards/streak-light.svg" width="100%" alt="Contributions: contributions 32 (last 12 months), current streak 1 (Dec 17), longest streak 3 (Dec 10 to Dec 12)"></picture>
+  <picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/streak-dark.svg"><img src="profile/cards/streak-light.svg" width="100%" alt="Contributions: contributions 32 (last 12 months), current streak 0 (commit to start one), longest streak 3 (Dec 10 to Dec 12)"></picture>
 </p>
 
 <p align="center">
